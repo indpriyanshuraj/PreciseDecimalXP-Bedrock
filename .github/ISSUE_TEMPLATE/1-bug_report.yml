@@ -1,0 +1,93 @@
+name: 🐛 Bug Report
+description: Report a reproducible Precise Decimal XP problem
+title: "[Bug] "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please follow the [Code of Conduct](../../CODE_OF_CONDUCT.md). For security vulnerabilities, do not use this form; use [GitHub Private Vulnerability Reporting](https://github.com/indpriyanshuraj/PreciseDecimalXP-Bedrock/security/advisories/) instead.
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      description: Please search existing issues first and follow the project's Code of Conduct.
+      options:
+        - label: I have searched the existing issues to ensure this is not a duplicate
+          required: true
+        - label: I have read and agree to follow the Code of Conduct
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Provide a clear description of the problem.
+      placeholder: The XP level display...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest set of steps needed to reproduce the problem.
+      placeholder: |
+        1. Install Precise Decimal XP
+        2. Select the 3-decimal subpack
+        3. Enter a world
+        4. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what should happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe what actually happens.
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft-version
+    attributes:
+      label: Minecraft Bedrock version
+      placeholder: 1.21.110
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Windows 11, Android, iOS, Xbox, PlayStation, Switch
+    validations:
+      required: true
+
+  - type: input
+    id: subpack
+    attributes:
+      label: Selected precision subpack
+      placeholder: p0, p1, p2, p3, p4, p5, or p6
+
+  - type: textarea
+    id: other-packs
+    attributes:
+      label: Other resource packs
+      description: List other active resource packs, especially packs that modify the HUD.
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Add any other relevant information.

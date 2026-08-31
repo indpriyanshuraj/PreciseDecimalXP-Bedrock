@@ -1,0 +1,150 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to build and publish, for example v1.0.0 or v1.1.0-beta
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Read and validate release metadata
+        id: metadata
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TAG: ${{ github.ref_name }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            tag="$INPUT_TAG"
+          else
+            tag="$REF_TAG"
+          fi
+
+          if printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            version="$(printf '%s\n' "$tag" | sed -E 's/^v([0-9]+\.[0-9]+\.[0-9]+)$/\1/')"
+            channel="release"
+          elif printf '%s\n' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)$'; then
+            version="$(printf '%s\n' "$tag" | sed -E 's/^v([0-9]+\.[0-9]+\.[0-9]+)-(alpha|beta)$/\1/')"
+            channel="$(printf '%s\n' "$tag" | sed -E 's/^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)$/\1/')"
+          else
+            echo "Invalid release tag: $tag"
+            echo "Expected vX.Y.Z, vX.Y.Z-alpha, or vX.Y.Z-beta."
+            exit 1
+          fi
+
+          metadata="$(bash ./scripts/build-mcpack.sh --metadata)"
+          changelog_version="$(printf '%s\n' "$metadata" | sed -n '1p')"
+          changelog_channel="$(printf '%s\n' "$metadata" | sed -n '2p')"
+
+          [ "$changelog_version" = "$version" ] || {
+            echo "CHANGELOG.md declares $changelog_version but tag is $version."
+            exit 1
+          }
+
+          [ "$changelog_channel" = "$channel" ] || {
+            echo "CHANGELOG.md declares channel '$changelog_channel' but tag is '$channel'."
+            exit 1
+          }
+
+          if [ "$channel" = "release" ]; then
+            prerelease=false
+            title="Precise Decimal XP v$version"
+          else
+            prerelease=true
+            title="Precise Decimal XP v$version (${channel^})"
+          fi
+
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "channel=$channel" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+
+      - name: Check existing release
+        id: state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.metadata.outputs.tag }}
+        shell: bash
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already exists; nothing to publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate source version
+        if: steps.state.outputs.exists == 'false'
+        env:
+          EXPECTED_VERSION: ${{ steps.metadata.outputs.version }}
+        shell: bash
+        run: |
+          actual_version="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)".*/\1/p' src/manifest.json | head -n 1)"
+          [ "$actual_version" = "$EXPECTED_VERSION" ] || {
+            echo "src/manifest.json is $actual_version but CHANGELOG.md is $EXPECTED_VERSION."
+            exit 1
+          }
+
+      - name: Build release package
+        if: steps.state.outputs.exists == 'false'
+        run: bash ./scripts/build-mcpack.sh --${{ steps.metadata.outputs.channel }}
+
+      - name: Extract changelog entry
+        if: steps.state.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.metadata.outputs.version }}
+        shell: bash
+        run: |
+          awk -v version="$VERSION" '
+            $0 ~ "^## \\[" version "\\]" { found=1; print; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+
+          [ -s release-notes.md ] || {
+            echo "No changelog entry found for $VERSION."
+            exit 1
+          }
+
+      - name: Create GitHub Release
+        if: steps.state.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.metadata.outputs.tag }}
+          TITLE: ${{ steps.metadata.outputs.title }}
+          PRERELEASE: ${{ steps.metadata.outputs.prerelease }}
+        shell: bash
+        run: |
+          args=(
+            "$TAG"
+            dist/*.mcpack
+            --verify-tag
+            --title "$TITLE"
+            --notes-file release-notes.md
+          )
+
+          if [ "$PRERELEASE" = "true" ]; then
+            args+=(--prerelease)
+          fi
+
+          gh release create "${args[@]}"

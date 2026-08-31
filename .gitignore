@@ -1,0 +1,16 @@
+# Build output
+build/
+dist/
+*.mcpack
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE / editor
+.idea/
+.vscode/
+
+# OS metadata
+.DS_Store
+Thumbs.db

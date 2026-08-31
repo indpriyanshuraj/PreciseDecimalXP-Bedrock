@@ -1,0 +1,23 @@
+{
+	"exp_progress_bar_and_hotbar/resizing_xp_bar_with_hotbar": {
+		"modifications": [{
+			"control_name": "progress_text_label",
+			"operation": "remove"
+		}]
+	},
+	"exp_progress_bar_and_hotbar/resizing_hotbar_locator_bar": {
+		"modifications": [{
+			"control_name": "progress_text_label",
+			"operation": "remove"
+		}]
+	},
+	"exp_progress_bar_and_hotbar": {
+		"modifications": [{
+			"array_name": "controls",
+			"operation": "insert_front",
+			"value": {
+				"xp_panel@dxp.xp_panel": {}
+			}
+		}]
+	}
+}

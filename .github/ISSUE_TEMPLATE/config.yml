@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 📖 Project documentation
+    about: Read the README and contribution guidelines before opening an issue.
+    url: https://github.com/indpriyanshuraj/PreciseDecimalXP-Bedrock#readme
+  - name: 🧵 GitHub Discussions
+    about: Ask questions, share ideas, and discuss Precise Decimal XP.
+    url: https://github.com/indpriyanshuraj/PreciseDecimalXP-Bedrock/discussions
+  - name: 📦 CurseForge
+    about: Download published releases or discuss the pack on CurseForge.
+    url: https://www.curseforge.com/minecraft-bedrock/texture-packs/precise-decimal-xp
+  - name: 📱 MCPEDL
+    about: Find the published pack and community information on MCPEDL.
+    url: https://mcpedl.com/precise-decimal-xp/

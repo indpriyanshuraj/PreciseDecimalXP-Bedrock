@@ -1,0 +1,107 @@
+{
+  "namespace": "dxp",
+  "xp_label": {
+    "type": "label",
+    "text": "#text",
+    "shadow": false,
+    "color": "$experience_text_color",
+    "bindings": [
+      {
+        "binding_name": "#exp_progress",
+        "binding_name_override": "#xp_prog",
+        "binding_condition": "always",
+        "binding_type": "global"
+      },
+      {
+        "binding_name": "#level_number",
+        "binding_name_override": "#lvl_num",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(100 - #xp_prog * 100)",
+        "target_property_name": "#s1"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#s1 > 10) + (#s1 > 20) + (#s1 > 30) + (#s1 > 40) + (#s1 > 50) + (#s1 > 60) + (#s1 > 70) + (#s1 > 80) + (#s1 > 90))",
+        "target_property_name": "#c1"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#s1 - #c1 * 10)",
+        "target_property_name": "#r1"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#r1 > 1) + (#r1 > 2) + (#r1 > 3) + (#r1 > 4) + (#r1 > 5) + (#r1 > 6) + (#r1 > 7) + (#r1 > 8) + (#r1 > 9))",
+        "target_property_name": "#c2"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#r1 - #c2) * 100)",
+        "target_property_name": "#s2"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#c1 + #c2) > 0)",
+        "target_property_name": "#has_decimal"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('#dot_' + #has_decimal)",
+        "target_property_name": "#dot"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('§z' + #lvl_num + #dot + #c1 + #c2 + '§r')",
+        "target_property_name": "#text"
+      }
+    ],
+    "property_bag": {
+      "#dot_false": "",
+      "#dot_true": "."
+    }
+  },
+  "xp_panel": {
+    "type": "panel",
+    "size": [
+      "100%sm",
+      5
+    ],
+    "offset": [
+      0,
+      -9
+    ],
+    "layer": 14,
+    "controls": [
+      {
+        "label@dxp.xp_label": {
+          "offset": [
+            0,
+            2
+          ],
+          "layer": 10
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#exp_progress",
+        "binding_name_override": "#xp_prog",
+        "binding_condition": "always",
+        "binding_type": "global"
+      },
+      {
+        "binding_name": "#level_number_visible",
+        "binding_name_override": "#lvl_visible",
+        "binding_type": "global"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#lvl_visible or (#xp_prog > 0))",
+        "target_property_name": "#visible"
+      }
+    ]
+  }
+}

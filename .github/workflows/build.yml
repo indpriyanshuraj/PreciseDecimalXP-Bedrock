@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Minecraft Pack
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check whitespace
+        run: git diff --check
+
+      - name: Build .mcpack
+        run: bash ./scripts/build-mcpack.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: precise-decimal-xp-bedrock-build
+          path: dist/*.mcpack
+          if-no-files-found: error

@@ -1,0 +1,69 @@
+{
+	"format_version": 3,
+
+	"header": {
+		"name": "§l§bPrecise Decimal XP",
+		"description": "Precise Decimal XP is a Minecraft Bedrock Edition or MCPE resources pack that displays your Experience Points with precise decimal accuracy , giving you a cleaner and more detailed way to track XP progression.\n§aChoose from different precision options!",
+		"uuid": "44a74d33-5f95-4c56-90e4-9b830b615989",
+		"version": "1.0.0",
+		"min_engine_version": "1.21.110",
+		"pack_scope": "any"
+	},
+
+	"modules": [{
+		"type": "resources",
+		"uuid": "5d94cf59-a891-0036-b42f-bb913b9997be",
+		"version": "1.0.0",
+		"description": "Resource pack module for Precise Decimal XP."
+	}],
+
+	"metadata": {
+		"authors": [
+			"indpriyanshuraj"
+		],
+		"license": "Apache-2.0",
+		"url": "https://github.com/indpriyanshuraj/PreciseDecimalXP-Bedrock",
+		"product_type": "addon",
+		"generated_with": {
+			"decimal-xp Build Tool": [
+				"1.0.0"
+			]
+		}
+	},
+
+	"subpacks": [{
+		"folder_name": "p0",
+		"name": "§c0 Digits §7(e.g. 21)",
+		"memory_performance_tier": 1
+	},
+		{
+			"folder_name": "p1",
+			"name": "§e1 Digit §7(e.g. 21.1)",
+			"memory_performance_tier": 1
+		},
+		{
+			"folder_name": "p2",
+			"name": "§a2 Digits §7(e.g. 21.19)",
+			"memory_performance_tier": 1
+		},
+		{
+			"folder_name": "p3",
+			"name": "§e3 Digits §7(e.g. 21.199)",
+			"memory_performance_tier": 1
+		},
+		{
+			"folder_name": "p4",
+			"name": "§e4 Digits §7(e.g. 21.1992)",
+			"memory_performance_tier": 1
+		},
+		{
+			"folder_name": "p5",
+			"name": "§e5 Digits §7(e.g. 21.19928)",
+			"memory_performance_tier": 1
+		},
+		{
+			"folder_name": "p6",
+			"name": "§66 Digits §7(e.g. 21.199288)",
+			"memory_performance_tier": 1
+		}]
+}
